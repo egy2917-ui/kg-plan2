@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الخطة التنفيذية - روضة مدرسة خالد بن الوليد القديمة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --primary-dark: #0a355c;
+      --primary-light: #e8f1f8;
+      --accent: #0d9488;
+      --accent-light: #e6f7f5;
+      --gold: #d97706;
+      --gold-light: #fef3c7;
+      --danger: #dc2626;
+      --success: #16a34a;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #dbe4ef;
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(15, 76, 129, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* Top Bar */
+    .topbar {
+      background: var(--primary-dark);
+      color: #fff;
+      padding: 10px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+    .topbar-inner {
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .topbar-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: 0.2s ease;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { background: #0b7a70; }
+    .btn-whatsapp { background: #25d366; color: #fff; }
+    .btn-whatsapp:hover { background: #1da851; }
+    .btn-gold { background: var(--gold); color: #fff; }
+    .btn-gold:hover { background: #b45309; }
+    .btn-light { background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.25); }
+    .btn-light:hover { background: rgba(255,255,255,0.25); }
+    .btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--primary); }
+    .btn-outline:hover { background: var(--primary-light); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-sm { padding: 6px 11px; font-size: 0.82rem; border-radius: 8px; }
+
+    /* Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 16px 50px;
+    }
+
+    /* Official Header */
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #155e75 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 26px 22px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hierarchy {
+      font-size: 0.95rem;
+      font-weight: 700;
+      opacity: 0.95;
+      margin-bottom: 6px;
+    }
+    .school-name {
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .plan-subtitle {
+      font-size: 1rem;
+      opacity: 0.92;
+      max-width: 820px;
+      margin: 0 auto 14px;
+    }
+    .slogans-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .slogan-badge {
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    /* Vision & Mission */
+    .vm-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+    .vm-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      border-top: 5px solid var(--primary);
+    }
+    .vm-card.mission { border-top-color: var(--accent); }
+    .vm-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .vm-card.mission .vm-title { color: var(--accent); }
+    .vision-text {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--primary-light);
+      padding: 14px;
+      border-radius: 10px;
+      border-right: 4px solid var(--primary);
+    }
+    .mission-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 8px;
+    }
+    .mission-list li {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    /* Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .stat-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+    .stat-num { font-size: 1.6rem; font-weight: 800; color: var(--primary); }
+    .stat-label { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+
+    /* Accordion Info */
+    .info-box {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+    .info-box summary {
+      padding: 14px 18px;
+      font-weight: 800;
+      color: var(--primary);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f8fbff;
+    }
+    .info-box-body {
+      padding: 16px 18px;
+      border-top: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+    .tracks-overview {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .track-mini {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .track-mini h4 { font-size: 0.92rem; color: var(--primary-dark); margin-bottom: 4px; }
+    .track-mini p { font-size: 0.84rem; color: var(--muted); }
+
+    /* Controls / Filters */
+    .controls {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .filters-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      flex: 1;
+    }
+    .input, .select, .textarea {
+      font-family: inherit;
+      font-size: 0.9rem;
+      padding: 9px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--primary);
+    }
+    .search-input { min-width: 220px; flex: 1; }
+
+    /* Plan Cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 16px;
+    }
+    .plan-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .card-head {
+      padding: 12px 16px;
+      background: #f8fbff;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .badge-quarter { background: var(--primary-light); color: var(--primary-dark); }
+    .badge-track1 { background: #e0e7ff; color: #3730a3; }
+    .badge-track2 { background: #dcfce7; color: #166534; }
+    .badge-track3 { background: #fef3c7; color: #92400e; }
+    .badge-track4 { background: #fce7f3; color: #9d174d; }
+    .badge-status-done { background: #dcfce7; color: #15803d; }
+    .badge-status-progress { background: #dbeafe; color: #1d4ed8; }
+    .badge-status-planned { background: #f1f5f9; color: #475569; }
+
+    .card-body {
+      padding: 14px 16px;
+      flex: 1;
+      font-size: 0.88rem;
+    }
+    .card-goal {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+    }
+    .detail-row {
+      margin-bottom: 8px;
+    }
+    .detail-label {
+      font-weight: 700;
+      color: var(--primary);
+      display: block;
+      font-size: 0.82rem;
+    }
+    .card-foot {
+      padding: 12px 16px;
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Matrix Table */
+    .table-wrap {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 980px;
+      font-size: 0.85rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px;
+      text-align: right;
+      vertical-align: top;
+    }
+    th {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+    }
+    tr:nth-child(even) td { background: #f9fbfd; }
+
+    /* Guidelines & Signatures */
+    .section-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-top: 24px;
+    }
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 12px;
+      border-bottom: 2px solid var(--primary-light);
+      padding-bottom: 6px;
+    }
+    .guidelines-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+      list-style: none;
+    }
+    .guidelines-list li {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.88rem;
+    }
+    .signatures-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+      text-align: center;
+    }
+    .sig-box {
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      background: #fcfdff;
+      font-size: 0.88rem;
+    }
+    .sig-box strong { display: block; color: var(--primary-dark); margin-bottom: 14px; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 620px;
+      max-height: 92vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    }
+    .modal.modal-lg { max-width: 960px; }
+    .modal-header {
+      padding: 14px 18px;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+    .modal-close {
+      background: rgba(255,255,255,0.2);
+      border: none;
+      color: #fff;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    .modal-body { padding: 18px; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 4px;
+      color: var(--primary-dark);
+    }
+    .form-group .input, .form-group .select, .form-group .textarea {
+      width: 100%;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      font-family: inherit;
+      padding: 8px 14px;
+      border: none;
+      background: none;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+    }
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: var(--primary-dark);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+      display: none;
+      z-index: 300;
+    }
+    .toast.show { display: block; }
+
+    .hidden { display: none !important; }
+
+    /* Print */
+    @media print {
+      .topbar, .controls, .card-foot, .no-print, .modal-backdrop { display: none !important; }
+      body { background: #fff; }
+      .container { max-width: 100%; padding: 0; }
+      .hero { color: #000 !important; background: #f1f5f9 !important; border: 2px solid #0f4c81; box-shadow: none; }
+      .slogan-badge { color: #000; border-color: #0f4c81; }
+      .vm-card, .section-card, .table-wrap { box-shadow: none; border: 1px solid #cbd5e1; break-inside: avoid; }
+      #cardsView { display: none !important; }
+      #tableView { display: block !important; }
+      table { min-width: 100%; font-size: 11px; }
+    }
+
+    @media (max-width: 768px) {
+      .vm-grid, .form-row { grid-template-columns: 1fr; }
+      .school-name { font-size: 1.35rem; }
+      .cards-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="topbar-title">📋 بوابة الخطة التنفيذية ومشاركة أولياء الأمور</div>
+      <div class="topbar-actions">
+        <button class="btn btn-accent btn-sm" onclick="openSuggestModal(null)">➕ إضافة مقترح للخطة</button>
+        <button class="btn btn-light btn-sm" onclick="sharePage()">🔗 نسخ رابط المشاركة</button>
+        <button class="btn btn-light btn-sm" onclick="window.print()">🖨️ طباعة رسمية</button>
+        <button class="btn btn-gold btn-sm" onclick="openAdminLogin()">⚙️ لوحة الإدارة</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Institutional Hero -->
+    <section class="hero">
+      <div class="hierarchy" id="uiHierarchy">مديرية التربية والتعليم بمطروح — إدارة الحمام التعليمية</div>
+      <h1 class="school-name" id="uiSchoolName">روضة مدرسة خالد بن الوليد القديمة</h1>
+      <p class="plan-subtitle" id="uiPlanTitle">
+        الخطة التنفيذية السنوية الشاملة لتحقيق مستهدفات معايير جودة رياض الأطفال 2025 على التوازي (منهجية المسارات المتزامنة) — العام الدراسي 2026 / 2027
+      </p>
+      <div class="slogans-row">
+        <span class="slogan-badge" id="uiSlogan1">✨ معاً نصنع مستقبلاً أجمل لأطفالنا</span>
+        <span class="slogan-badge" id="uiSlogan2">🚀 نتعلم .. نبدع .. نبتكر المستقبل</span>
+      </div>
+    </section>
+
+    <!-- Vision & Mission -->
+    <section class="vm-grid">
+      <div class="vm-card">
+        <h2 class="vm-title">👁️ رؤيتنا</h2>
+        <div class="vision-text" id="uiVision"></div>
+      </div>
+      <div class="vm-card mission">
+        <h2 class="vm-title">🎯 رسالتنا</h2>
+        <ul class="mission-list" id="uiMissionList"></ul>
+      </div>
+    </section>
+
+    <!-- Live Stats -->
+    <section class="stats-grid no-print">
+      <div class="stat-card">
+        <div class="stat-num" id="statTotal">12</div>
+        <div class="stat-label">إجمالي بنود الخطة</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">4</div>
+        <div class="stat-label">مسارات تشغيلية متزامنة</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">3</div>
+        <div class="stat-label">أرباع زمنية للعام الدراسي</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="statSuggestions">0</div>
+        <div class="stat-label">مقترحات أولياء الأمور المسجلة</div>
+      </div>
+    </section>
+
+    <!-- Philosophy & 4 Tracks -->
+    <details class="info-box">
+      <summary>
+        <span>📌 أولاً وثانياً: فلسفة التخطيط التنفيذي المتوازي والمسارات الأربعة المتزامنة</span>
+        <span style="font-size:0.82rem; color:var(--muted);">اضغط للعرض / الإخفاء ▾</span>
+      </summary>
+      <div class="info-box-body">
+        <p>
+          <strong>فلسفة التخطيط التنفيذي المتوازي (منهجية عدم التعطيل):</strong>
+          إن تطبيق المعايير الوطنية الجديدة لرياض الأطفال (إصدار 2025) يعتمد على منهجية «المسارات المتزامنة المتوازية»، حيث تعمل لجان الروضة المختلفة في آنٍ واحد على مدار العام الدراسي دون تعطيل، بما يقود الروضة إلى استيفاء كافة المعايير السبعة بالتوازي وفي توقيت واحد.
+        </p>
+        <div class="tracks-overview">
+          <div class="track-mini">
+            <h4>1. الحوكمة الرقمية ونظام الجودة المتكامل</h4>
+            <p>يستهدف المعيار الأول (التخطيط والقيادة والحوكمة) والسابع (ضمان الجودة والتحسين المستمر) عبر التقييم الذاتي وتلقي الشكاوى والمقترحات.</p>
+          </div>
+          <div class="track-mini" style="border-right-color:#16a34a;">
+            <h4>2. أمن وسلامة البيئة والرعاية الصحية</h4>
+            <p>يستهدف المعيار الثاني (البيئة الداعمة والأمن والسلامة والصحة) عبر صيانة المباني والفناء وتفعيل خطة الطوارئ وتجهيز العيادة الطبية.</p>
+          </div>
+          <div class="track-mini" style="border-right-color:#d97706;">
+            <h4>3. التمكين التكنولوجي والتطوير المهني</h4>
+            <p>يستهدف المعيار الثالث (المعلم المتمكن والتنمية المهنية) عبر التدريب المستمر والبحوث الإجرائية ونقل الخبرة للمعلمات الجدد.</p>
+          </div>
+          <div class="track-mini" style="border-right-color:#be185d;">
+            <h4>4. جودة التعليم والتعلم والتطور الشخصي</h4>
+            <p>يستهدف المعايير الرابع والخامس والسادس عبر خرائط المنهج الرقمية، الدمج، دمج الذكاء الاصطناعي، والقيم الأخلاقية والمواطنة.</p>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- Filters & View Toggle -->
+    <section class="controls no-print">
+      <div class="filters-group">
+        <input type="text" id="searchInput" class="input search-input" placeholder="🔍 ابحث في الأهداف أو الأنشطة أو المؤشرات..." oninput="renderPlan()" />
+        <select id="quarterFilter" class="select" onchange="renderPlan()">
+          <option value="all">كل الفترات الزمنية</option>
+          <option value="الربع الأول">الربع الأول (سبتمبر - نوفمبر)</option>
+          <option value="الربع الثاني">الربع الثاني (ديسمبر - فبراير)</option>
+          <option value="الربع الثالث">الربع الثالث (مارس - مايو)</option>
+        </select>
+        <select id="trackFilter" class="select" onchange="renderPlan()">
+          <option value="all">كل المسارات التشغيلية</option>
+          <option value="track1">الأول: الحوكمة والجودة</option>
+          <option value="track2">الثاني: الأمن والسلامة والصحة</option>
+          <option value="track3">الثالث: التنمية المهنية للمعلم</option>
+          <option value="track4">الرابع: التعليم والتعلم والطفل</option>
+        </select>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <button class="btn btn-primary btn-sm" id="btnCardsView" onclick="setView('cards')">🗂️ بطاقات</button>
+        <button class="btn btn-outline btn-sm" id="btnTableView" onclick="setView('table')">📊 جدول المصفوفة</button>
+      </div>
+    </section>
+
+    <!-- Plan Content -->
+    <section id="cardsView" class="cards-grid"></section>
+
+    <section id="tableView" class="table-wrap hidden">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>الفترة الزمنية</th>
+            <th>المسار التشغيلي</th>
+            <th>الأهداف الإجرائية المتزامنة</th>
+            <th>الأنشطة والمسارات الإجرائية</th>
+            <th>الموارد والإمكانات</th>
+            <th>مؤشرات النجاح والأدلة</th>
+            <th>مسئول التنفيذ</th>
+            <th>المتابعة والتقويم</th>
+            <th class="no-print">مقترح</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </section>
+
+    <!-- Guidelines -->
+    <section class="section-card">
+      <h2 class="section-title">رابعاً: موجهات وآليات المتابعة المتزامنة</h2>
+      <ul class="guidelines-list">
+        <li><strong>المتابعة المبرمجة والشاملة:</strong> تلتزم وحدة الجودة بالروضة بعقد اجتماع تنسيقي أسبوعي يضم ممثلي المسارات الأربعة لعرض نسب الإنجاز وحل المعوقات فوراً.</li>
+        <li><strong>تفويض السلطات ونقل المعرفة:</strong> تمنح قيادة الروضة المعلمات الأوائل وفرق العمل صلاحيات كاملة لاتخاذ القرارات الميدانية اللازمة دون تعطيل روتيني.</li>
+        <li><strong>التدقيق الرقمي الدائم:</strong> توثيق شواهد وأدلة استيفاء المسارات إلكترونياً بما يتيح لإدارة الجودة بالمديرية والإدارة الاطلاع والتدقيق وتقديم الدعم الفني.</li>
+        <li><strong>العدالة والمساءلة والتحسين المستمر:</strong> تطبيق اللوائح التنظيمية بموضوعية وحيادية لضمان أعلى مستويات الانضباط والرفاه للطفل والمعلمات.</li>
+      </ul>
+    </section>
+
+    <!-- Approval Signatures -->
+    <section class="section-card">
+      <h2 class="section-title">خامساً: إقرار اعتماد خطة العام الدراسي المتوازية</h2>
+      <p style="font-size:0.9rem; color:var(--muted);">
+        نقر نحن الموقعين أدناه باعتماد هذه الخطة التنفيذية المتوازية والالتزام بتوفير الموارد ومتابعة مؤشراتها الدورية لتأهيل الروضة واستيفائها متطلبات الاعتماد والجودة الوطنية لعام 2025:
+      </p>
+      <div class="signatures-grid">
+        <div class="sig-box">
+          <strong>منسق الجودة بالروضة</strong>
+          <div>الاسم: ........................</div>
+          <div>التوقيع: ......................</div>
+          <div>التاريخ: &nbsp;&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;&nbsp;/ 2026</div>
+        </div>
+        <div class="sig-box">
+          <strong>مدير الروضة المعتمد</strong>
+          <div>الاسم: ........................</div>
+          <div>التوقيع: ......................</div>
+          <div>التاريخ: &nbsp;&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;&nbsp;/ 2026</div>
+        </div>
+        <div class="sig-box">
+          <strong>رئيس قسم الجودة بالإدارة</strong>
+          <div>الاسم: ........................</div>
+          <div>التوقيع: ......................</div>
+          <div>التاريخ: &nbsp;&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;&nbsp;/ 2026</div>
+        </div>
+        <div class="sig-box">
+          <strong>يعتمد: مدير إدارة الجودة بالمديرية</strong>
+          <div>الاسم: ........................</div>
+          <div>التوقيع: ......................</div>
+          <div>التاريخ: &nbsp;&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;&nbsp;/ 2026</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Parent Suggestion Modal -->
+  <div class="modal-backdrop" id="suggestModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="suggestModalTitle">📝 تقديم مقترح تعديل على الخطة</h3>
+        <button class="modal-close" onclick="closeModal('suggestModal')">×</button>
+      </div>
+      <div class="modal-body">
+        <form id="suggestForm" onsubmit="submitSuggestion(event)">
+          <input type="hidden" id="sugItemId" />
+          <div id="sugItemBanner" style="background:var(--primary-light); padding:10px 12px; border-radius:10px; margin-bottom:12px; font-size:0.86rem; font-weight:700; color:var(--primary-dark);"></div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>اسم ولي الأمر *</label>
+              <input type="text" id="sugParentName" class="input" required placeholder="الاسم ثلاثي" />
+            </div>
+            <div class="form-group">
+              <label>اسم الطفل *</label>
+              <input type="text" id="sugChildName" class="input" required placeholder="اسم الطفل بالروضة" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>المستوى الدراسي *</label>
+              <select id="sugLevel" class="select" required>
+                <option value="KG1 - المستوى الأول">KG1 - المستوى الأول</option>
+                <option value="KG2 - المستوى الثاني">KG2 - المستوى الثاني</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>نوع المقترح *</label>
+              <select id="sugType" class="select" required>
+                <option value="تعديل نشاط أو إجراء">تعديل نشاط أو إجراء</option>
+                <option value="إضافة نشاط مقترح">إضافة نشاط مقترح</option>
+                <option value="تطوير بيئة التعلم والأمن">تطوير بيئة التعلم والأمن</option>
+                <option value="ملاحظة أو استفسار">ملاحظة أو استفسار</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>تفاصيل المقترح أو التعديل المطلوب *</label>
+            <textarea id="sugDetails" class="textarea" rows="4" required placeholder="اكتب مقترحك بوضوح ليتم عرضه على إدارة الروضة وفريق الجودة..."></textarea>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-end;">
+            <button type="button" class="btn btn-outline" onclick="closeModal('suggestModal')">إلغاء</button>
+            <button type="submit" class="btn btn-whatsapp">📩 حفظ وإرسال المقترح لإدارة الروضة</button>
+          </div>
+        </form>
+
+        <!-- Post-Submit Confirmation & WhatsApp Box -->
+        <div id="sugSuccessBox" class="hidden" style="text-align:center; padding:10px 0;">
+          <div style="font-size:2.4rem; margin-bottom:6px;">✅</div>
+          <h3 style="color:var(--success); margin-bottom:6px;">تم تسجيل مقترحك بنجاح!</h3>
+          <p style="font-size:0.9rem; color:var(--muted); margin-bottom:14px;">
+            لضمان وصول المقترح فوراً إلى فريق الجودة وإدارة الروضة، اضغط على زر الإرسال عبر واتساب أدناه:
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center;">
+            <a id="waDirectLink" href="#" target="_blank" class="btn btn-whatsapp">💬 إرسال المقترح الآن عبر واتساب الروضة</a>
+            <button type="button" class="btn btn-outline" onclick="copyLastSuggestion()">📋 نسخ نص المقترح</button>
+            <button type="button" class="btn btn-primary" onclick="closeModal('suggestModal')">إغلاق</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Login Modal -->
+  <div class="modal-backdrop" id="adminLoginModal">
+    <div class="modal" style="max-width:400px;">
+      <div class="modal-header">
+        <h3>🔐 دخول إدارة الروضة وفريق الجودة</h3>
+        <button class="modal-close" onclick="closeModal('adminLoginModal')">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>رمز الدخول (الافتراضي: 1234)</label>
+          <input type="password" id="adminPinInput" class="input" placeholder="أدخل رمز الدخول" onkeydown="if(event.key==='Enter') verifyAdmin()" />
+        </div>
+        <button class="btn btn-primary" style="width:100%;" onclick="verifyAdmin()">دخول إلى لوحة التحكم</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard Modal -->
+  <div class="modal-backdrop" id="adminPanelModal">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3>⚙️ لوحة إدارة الروضة وفريق الجودة</h3>
+        <button class="modal-close" onclick="closeModal('adminPanelModal')">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="tabs">
+          <button class="tab-btn active" onclick="switchAdminTab('tabSuggestions', this)">📩 المقترحات الواردة</button>
+          <button class="tab-btn" onclick="switchAdminTab('tabPlanItems', this)">📋 إدارة بنود الخطة</button>
+          <button class="tab-btn" onclick="switchAdminTab('tabSettings', this)">🏫 إعدادات الروضة وواتساب</button>
+        </div>
+
+        <!-- Tab 1: Suggestions -->
+        <div id="tabSuggestions">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+            <strong id="adminSugCount">إجمالي المقترحات: 0</strong>
+            <button class="btn btn-accent btn-sm" onclick="exportCSV()">📥 تصدير إلى Excel (CSV)</button>
+          </div>
+          <div id="adminSuggestionsList"></div>
+        </div>
+
+        <!-- Tab 2: Plan Items -->
+        <div id="tabPlanItems" class="hidden">
+          <div id="adminPlanList"></div>
+        </div>
+
+        <!-- Tab 3: Settings -->
+        <div id="tabSettings" class="hidden">
+          <div class="form-row">
+            <div class="form-group">
+              <label>التدرج الإداري (المديرية والإدارة)</label>
+              <input type="text" id="setHierarchy" class="input" />
+            </div>
+            <div class="form-group">
+              <label>اسم الروضة</label>
+              <input type="text" id="setSchoolName" class="input" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>رقم واتساب إدارة الروضة لاستقبال المقترحات (بالصيغة الدولية مثل: 201203229989)</label>
+            <input type="text" id="setWhatsapp" class="input" placeholder="مثال: 201203229989 (بدون علامة +)" />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>الشعار الأول</label>
+              <input type="text" id="setSlogan1" class="input" />
+            </div>
+            <div class="form-group">
+              <label>الشعار الثاني</label>
+              <input type="text" id="setSlogan2" class="input" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>الرؤية</label>
+            <textarea id="setVision" class="textarea" rows="3"></textarea>
+          </div>
+          <div class="form-group">
+            <label>الرسالة (كل نقطة في سطر مستقل)</label>
+            <textarea id="setMission" class="textarea" rows="6"></textarea>
+          </div>
+          <div class="form-group">
+            <label>تغيير رمز الدخول للوحة الإدارة</label>
+            <input type="text" id="setPin" class="input" />
+          </div>
+          <button class="btn btn-primary" onclick="saveSettings()">💾 حفظ التعديلات</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'khaled_kg_plan_v4';
+    const DEFAULT_WHATSAPP = '201203229989';
+
+    const DEFAULT_DATA = {
+      settings: {
+        hierarchy: 'مديرية التربية والتعليم بمطروح — إدارة الحمام التعليمية',
+        schoolName: 'روضة مدرسة خالد بن الوليد القديمة',
+        planTitle: 'الخطة التنفيذية السنوية الشاملة لتحقيق مستهدفات معايير جودة رياض الأطفال 2025 على التوازي (منهجية المسارات المتزامنة) — العام الدراسي 2026 / 2027',
+        slogan1: '✨ معاً نصنع مستقبلاً أجمل لأطفالنا',
+        slogan2: '🚀 نتعلم .. نبدع .. نبتكر المستقبل',
+        vision: 'تسعى روضتنا لإعداد جيل يكتشف، يتعلم، يشارك ويواكب تكنولوجيا العصر، في بيئة داعمة بمشاركة مجتمعية فعالة.',
+        mission: [
+          'توظيف التكنولوجيا والذكاء الاصطناعي وتطبيقاً تربوياً آمناً وفعّالاً لبناء جيل قادر على صناعة المستقبل.',
+          'تقديم تعليم متميز لأطفال الروضة من خلال بيئة تعليمية آمنة وجاذبة.',
+          'تعتمد على التعلم باللعب والاكتشاف وتنمية المهارات الحياتية والإبداعية.',
+          'تنمية القيم الأخلاقية والوطنية.',
+          'تعزيز الشراكة مع الأسرة.',
+          'إعداد طفل واثق بنفسه، محب للتعلم، وقادر على مواجهة تحديات المستقبل.'
+        ],
+        whatsapp: DEFAULT_WHATSAPP,
+        pin: '1234'
+      },
+      plan: [
+        {
+          id: 1,
+          quarter: 'الربع الأول',
+          quarterSub: 'سبتمبر - أكتوبر - نوفمبر (التأسيس وإطلاق اللجان)',
+          track: 'track1',
+          trackName: 'الأول: الحوكمة والجودة',
+          goal: 'تشكيل منظومة الجودة وتأهيل فرق التقييم الذاتي السنوي وتحديث الرؤية',
+          activities: 'إصدار قرار تشكيل وحدة الجودة وفريق التقييم الذاتي، إطلاق أدوات جمع البيانات، تحديث الرؤية والرسالة معلنة ومناقشتها مع مجلس الأمناء، فتح صندوق وموقع تلقي المقترحات والشكاوى المالي والتعليمي.',
+          resources: 'أنظمة رقمية ومواد مكتبية وقاعة اجتماعات، نماذج استمارات تقييم أداء الإدارة والمعلمات والشكاوى.',
+          indicators: 'وجود قرار رسمي معتمد لتشكيل وحدة الجودة، خطة العمل الموثقة، دراسة التقييم الذاتي المنشورة رقمياً بمشاركة الجميع، ومحاضر اجتماعات مجلس الأمناء.',
+          owner: 'مدير الروضة — منسق الجودة',
+          monitor: 'إدارة الجودة بالإدارة والمديرية (متابعة شهرية عبر التقارير الرقمية)',
+          status: 'قيد التنفيذ'
+        },
+        {
+          id: 2,
+          quarter: 'الربع الأول',
+          quarterSub: 'سبتمبر - أكتوبر - نوفمبر (التأسيس وإطلاق اللجان)',
+          track: 'track2',
+          trackName: 'الثاني: بيئة العمل والأمن والسلامة',
+          goal: 'تهيئة الفناء والملاعب وتأمين شبكة المياه وتجهيز العيادة الطبية بالكامل والوقاية',
+          activities: 'إصلاح أي حفر أو عوائق في الملاعب والفناء، تأمين شبكات ووسائل تصريف المياه ومجابهة السيول، فحص وتأمين الأسلاك واللوحات الكهربائية ومخارج الطوارئ، تجهيز العيادة الطبية بترمومترات وأسرّة وأدوية صالحة وتوفير سجلات صحية وتواجد الطبيب والزائرة المقيمين.',
+          resources: 'أجهزة كشف طبي وأسرّة إسعافات، خطوط إطفاء حريق، مواد ردم وإصلاح الفناء والصرف الشامل.',
+          indicators: 'بيئة فناء آمنة وخالية من العوائق بنسبة 100%، توفر سجل الصيانة الوقائية، عيادة مجهزة بالكامل ومجلة حائط صحية تلتزم بنشر العادات الغذائية والنظافة سلوكياً ونوعياً.',
+          owner: 'لجنة الأمن والسلامة — الزائرة الصحية',
+          monitor: 'إدارة الجودة بالإدارة والمديرية (متابعة أسبوعية عينية مبرمجة لمرافق الروضة)',
+          status: 'قيد التنفيذ'
+        },
+        {
+          id: 3,
+          quarter: 'الربع الأول',
+          quarterSub: 'سبتمبر - أكتوبر - نوفمبر (التأسيس وإطلاق اللجان)',
+          track: 'track3',
+          trackName: 'الثالث: التنمية المهنية للمعلم',
+          goal: 'تقديم الدعم الكامل وتنمية القدرات والمهارات التكنولوجية ونقل الخبرة والتأهيل',
+          activities: 'حصر الاحتياجات التدريبية لوحدة التدريب، تنفيذ دورات تأهيلية للمعلمات الجدد عبر أدلة إرشادية، استيعاب طالبات التربية الميدانية المعتمدات، تنظيم الجلسات التربوية والممارسات الحديثة.',
+          resources: 'قاعة تدريب مجهزة بأجهزة عرض وشاشات رقمية، أدلة المعلم والمنهج الدراسي والخرائط المنهجية المعتمدة.',
+          indicators: 'سجل احتياجات تدريبية موثق، خطة برامج التنمية المهنية، سجلات حضور وورش تبادل الخبرات المهنية.',
+          owner: 'مسئول وحدة التدريب — المعلمات الأوائل',
+          monitor: 'إدارة الجودة والدعم الفني بالإدارة (متابعة ربع سنوية لقياس أثر التدريب)',
+          status: 'قيد التنفيذ'
+        },
+        {
+          id: 4,
+          quarter: 'الربع الأول',
+          quarterSub: 'سبتمبر - أكتوبر - نوفمبر (التأسيس وإطلاق اللجان)',
+          track: 'track4',
+          trackName: 'الرابع: التعليم والتعلم والطفل',
+          goal: 'بناء خرائط المنهج وتفعيل أركان التعلم ورصد ذوي الإعاقة وتهيئة الدمج والذكاء الاصطناعي',
+          activities: 'تصميم خرائط المناهج الرقمية المتكاملة والمتسقة أفقياً ورأسياً، تهيئة بيئة الدمج لذوي الإعاقة (ممرات، منحدرات حركية، كمبيوتر سمعي وبصري)، تجهيز أركان النشاط المتعددة، تشخيص صعوبات التعلم للأطفال والموهوبين وتأهيل برامجهم المتخصصة.',
+          resources: 'روابط تكنولوجية لتطبيقات الذكاء الاصطناعي والمنصات التعليمية، أجهزة ومواد تكنولوجية، وسائل وأدوات تقييم نواتج التعلم المتنوعة.',
+          indicators: 'خرائط منهج رقمية متسقة ومعتمدة، ممرات مخصصة للإعاقة الحركية، أجهزة كمبيوتر مدمجة ببرمجيات تعليمية سمعية بصرية، قوائم بأسماء الموهوبين ومجالاتهم.',
+          owner: 'معلمات الروضة — الأخصائي النفسي والاجتماعي',
+          monitor: 'موجه رياض الأطفال بالإدارة (متابعة دورية نصف شهرية لخطط الأنشطة والدمج)',
+          status: 'قيد التنفيذ'
+        },
+        {
+          id: 5,
+          quarter: 'الربع الثاني',
+          quarterSub: 'ديسمبر - يناير - فبراير (التمكين والمراجعة الأولى)',
+          track: 'track1',
+          trackName: 'الأول: الحوكمة والجودة',
+          goal: 'إجراء المراجعة الداخلية الأولى بالتنسيق مع الإدارة ومتابعة التحسين والربط الرقمي',
+          activities: 'تنفيذ برنامج التقييم الذاتي المعتمد لعام 2025 بمشاركة أولياء الأمور، إجراء المراجعة الداخلية الأولى وتأهيل وثائق المعايير، معالجة البيانات وتحليل الفجوات لتحديد أولويات التحسين وخطتها السنوية، والربط الإلكتروني للبيانات.',
+          resources: 'تطبيقات رقمية متكاملة لإدارة الجودة الداخلية، أدوات المراجعة والتحقق المعتمدة، استمارات استطلاع رأي المجتمع.',
+          indicators: 'تقرير دراسة التقييم الذاتي المعتمد وفق نماذج الهيئة، جدول أولويات التحسين في ضوء فجوات الأداء والمستهدفة.',
+          owner: 'منسق الجودة — مدير الروضة',
+          monitor: 'إدارة الجودة بالإدارة والمديرية',
+          status: 'مخطط'
+        },
+        {
+          id: 6,
+          quarter: 'الربع الثاني',
+          quarterSub: 'ديسمبر - يناير - فبراير (التمكين والمراجعة الأولى)',
+          track: 'track2',
+          trackName: 'الثاني: بيئة العمل والأمن والسلامة',
+          goal: 'تنفيذ خطة الإخلاء ومجابهة الكوارث والتدريب الميداني والخدمات الصحية الشاملة',
+          activities: 'إجراء تدريبات عملية للأطفال والمعلمات على خطة الإخلاء والأمن والسلامة لتحديد مسارات ومخارج ونقطة التجمع الآمنة، تشكيل لجان وفرق الأزمات والكوارث، فحص دوري لطفايات الحريق وأجهزة الإنذار، وتفعيل الفحص الصحي الشامل الدوري للأطفال.',
+          resources: 'جهاز إنذار مستقل بنغمته، أسهم إرشادية واضحة ومسارات إخلاء آمنة، سجلات الرعاية الصحية المحدثة للعيادة.',
+          indicators: 'تنفيذ تجربة إخلاء وهمية ناجحة وموثقة بالفيديو والتقارير، قائمة بيانات التواصل السريع والجهات المعنية، خلو المبنى من أي مظهر للرطوبة أو المشاكل الفنية.',
+          owner: 'لجنة الأزمات والطوارئ — الزائرة الصحية',
+          monitor: 'قسم الأمن والسلامة بالإدارة والمديرية (تقييم ميداني مفاجئ كل شهرين)',
+          status: 'مخطط'
+        },
+        {
+          id: 7,
+          quarter: 'الربع الثاني',
+          quarterSub: 'ديسمبر - يناير - فبراير (التمكين والمراجعة الأولى)',
+          track: 'track3',
+          trackName: 'الثالث: التنمية المهنية للمعلم',
+          goal: 'التطوير المنهجي والمشاركة في مجتمعات التعلم والتطوير التكنولوجي والذكاء الاصطناعي',
+          activities: 'تنفيذ برامج تدريبية لمعلمات الروضة على دمج التقنيات الرقمية الحديثة والذكاء الاصطناعي لتسهيل التعلم، تفعيل مجتمعات التعلم والبحوث الإجرائية المنهجية، مشاركة المعلمات في ورش تدريب تبادل الخبرات الخارجية والزيارات الفنية المتبادلة.',
+          resources: 'منصة الروضة الرقمية، روابط تطبيقات الذكاء الاصطناعي، نماذج بحوث إجرائية متميزة وميثاق معلم أخلاقي.',
+          indicators: 'تنفيذ ورش تدريبية تكنولوجية موثقة، سجل بحوث الفعل الإجرائي المكتملة والمجالات الإبداعية لتبادل الخبرات والتميز.',
+          owner: 'مسئول وحدة التدريب — منسق الجودة بالروضة',
+          monitor: 'إدارة الجودة بالإدارة والمديرية (تقييم نصف سنوي لمدى توظيف التدريب)',
+          status: 'مخطط'
+        },
+        {
+          id: 8,
+          quarter: 'الربع الثاني',
+          quarterSub: 'ديسمبر - يناير - فبراير (التمكين والمراجعة الأولى)',
+          track: 'track4',
+          trackName: 'الرابع: التعليم والتعلم والطفل',
+          goal: 'تطبيق استراتيجيات التعلم التكنولوجي ونماذج التقييم الشامل ورعاية المبتكرين والموهوبين',
+          activities: 'تنفيذ استراتيجيات تدريس متعددة التخصصات، دمج تكنولوجيا التعليم لزيادة الدافعية، تطبيق خطة التقييم الشامل (المعرفي، المهاري، الوجداني)، تعزيز ملفات إنجاز الأطفال (Portfolios)، تفعيل مبادرات حماية الطفل للحد من العنف والتنمر والغياب.',
+          resources: 'تطبيقات كمبيوتر تعليمية، أدوات تقييم أداء المتعلم، أدوات ملاحظة مهارية، وسجلات الأنشطة التثقيفية والأخلاقية.',
+          indicators: 'ملفات إنجاز الأطفال محدثة ومصنفة رقمياً وورقياً بنسبة 100%، تراجع معدل الغياب العشوائي لأقل من 5%، سجلات رصد المبتكرين وبرامج الموهوبين.',
+          owner: 'معلمات الروضة — الأخصائي الاجتماعي',
+          monitor: 'موجه رياض الأطفال بالإدارة (متابعة أسبوعية لملفات الإنجاز وحالات الدمج)',
+          status: 'مخطط'
+        },
+        {
+          id: 9,
+          quarter: 'الربع الثالث',
+          quarterSub: 'مارس - أبريل - مايو (المراجعة والتقييم النهائي)',
+          track: 'track1',
+          trackName: 'الأول: الحوكمة والجودة',
+          goal: 'المراجعة الداخلية الفنية الشاملة والتنسيق مع المديرية والوزارة لاعتماد الملف',
+          activities: 'تنفيذ المراجعة الداخلية الشاملة بالتنسيق مع إدارة الحمام التعليمية ومديرية التربية والتعليم بمطروح، وتيسير أعمال لجان التحقق والتحضير لملف التقدم المعتمد، وتطبيق خطة التحسين المستمر وتحديثها رقمياً.',
+          resources: 'أنظمة التحقق وقواعد بيانات رقمية موثقة، محاضر اجتماعات فريق الجودة والقيادة لمراجعة خطط التحسين.',
+          indicators: 'ملف اعتماد متكامل ومحدث رقمياً ومرفوع على موقع الهيئة بنسبة 100%، تقرير مراجعة داخلية معتمد وموثق.',
+          owner: 'مدير الروضة — منسق الجودة',
+          monitor: 'إدارة وضمان الجودة بالمديرية والوزارة (متابعة نصف شهرية ومراجعة ما قبل التفتيش)',
+          status: 'مخطط'
+        },
+        {
+          id: 10,
+          quarter: 'الربع الثالث',
+          quarterSub: 'مارس - أبريل - مايو (المراجعة والتقييم النهائي)',
+          track: 'track2',
+          trackName: 'الثاني: بيئة العمل والأمن والسلامة',
+          goal: 'متابعة كفاءة وتطوير المبنى وصيانة التجهيزات دورياً ونشر الوعي بالتنمية المستدامة',
+          activities: 'تقييم كفاءة ومواصفات المباني التعليمية، الفحص الدوري الشامل لجميع التجهيزات وصنابير وأحواض مياه الشرب، تنفيذ ندوات وملصقات ومجلات لتوعية الأطفال بقضايا التغيرات المناخية وترشيد المياه والحفاظ على البيئة والتنمية المستدامة.',
+          resources: 'أدوات ومواد صيانة فورية، ملصقات ومجلات حائط ومسابقات بيئية وصحية.',
+          indicators: 'تقرير صيانة فنية معتمد، نشرة توعية بالتنمية المستدامة وسلوكيات بيئية وصحية واعية ومطبقة لدى أفراد مجتمع الروضة.',
+          owner: 'مسئول الصيانة — لجنة التنمية المستدامة',
+          monitor: 'لجنة المتابعة بمديرية التربية والتعليم بمطروح (زيارات ميدانية دورية شهرية)',
+          status: 'مخطط'
+        },
+        {
+          id: 11,
+          quarter: 'الربع الثالث',
+          quarterSub: 'مارس - أبريل - مايو (المراجعة والتقييم النهائي)',
+          track: 'track3',
+          trackName: 'الثالث: التنمية المهنية للمعلم',
+          goal: 'قياس أثر التنمية المهنية على مستوى الروضة وتوثيق التبادل والمبادرات الإبداعية',
+          activities: 'تطبيق استمارات قياس الأثر الفعلي لبرامج التنمية المهنية والتطوير المنهجي، توثيق قصص النجاح والمبادرات الإبداعية المتميزة للمعلمات وتكريمهن، والمشاركة الفعالة للمعلمات في ورش عمل ومؤتمرات ضمان الجودة.',
+          resources: 'استمارات قياس أثر، شهادات تقدير، سجلات تفعيل ميثاق المعلم الأخلاقي.',
+          indicators: 'أداء مهني متميز وموثق في القاعات الدراسية، تقرير قياس أثر التدريب بنسبة نجاح ممتازة وتوثيق المبادرات الإبداعية والتطوعية.',
+          owner: 'مسئول وحدة التدريب — منسق الجودة',
+          monitor: 'توجيه رياض الأطفال وإدارة الجودة بالمديرية (تقييم الأداء الميداني ربع السنوي الأخير)',
+          status: 'مخطط'
+        },
+        {
+          id: 12,
+          quarter: 'الربع الثالث',
+          quarterSub: 'مارس - أبريل - مايو (المراجعة والتقييم النهائي)',
+          track: 'track4',
+          trackName: 'الرابع: التعليم والتعلم والطفل',
+          goal: 'رصد مستويات نواتج التعلم اللغوية والرياضية وبلوغ نسبة الـ 70% وتكريم المتميزين',
+          activities: 'تطبيق أدوات قياس نواتج التعلم المعرفية والمهارية (ملاحظات، مهام أداء)، رصد مستويات نواتج التعلم اللغوية والرياضية والرقمية للأطفال وضمان استيفاء نسبة 70% فأكثر لجميع القاعات، وتقديم خدمات الإرشاد النفسي الشامل.',
+          resources: 'مهام أداء، أدوات وبطاقات الملاحظة لقياس المهارات اللغوية والحسابية والوجدانية، أدوات قياس المهارات الحياتية والمواطنة.',
+          indicators: 'استيفاء مؤشر نسب الإنجاز الأكاديمي والمهاري للأطفال بنسبة تفوق 70% في كل القاعات، وسجلات الدعم النفسي والاجتماعي الشاملة.',
+          owner: 'معلمات الروضة — الأخصائي النفسي والاجتماعي',
+          monitor: 'توجيه عام رياض الأطفال بمديرية مطروح (متابعة أسبوعية دقيقة ونهائية لنسب النجاح)',
+          status: 'مخطط'
+        }
+      ],
+      suggestions: []
+    };
+
+    let state = loadState();
+    let currentView = 'cards';
+    let lastFormattedSuggestion = '';
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (!parsed.settings.whatsapp) parsed.settings.whatsapp = DEFAULT_WHATSAPP;
+          return parsed;
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function esc(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3200);
+    }
+
+    function renderHeaderAndVM() {
+      const s = state.settings;
+      document.getElementById('uiHierarchy').textContent = s.hierarchy;
+      document.getElementById('uiSchoolName').textContent = s.schoolName;
+      document.getElementById('uiPlanTitle').textContent = s.planTitle;
+      document.getElementById('uiSlogan1').textContent = s.slogan1;
+      document.getElementById('uiSlogan2').textContent = s.slogan2;
+      document.getElementById('uiVision').textContent = s.vision;
+
+      const icons = ['🤖', '🏫', '🧩', '🌟', '🤝', '💪'];
+      document.getElementById('uiMissionList').innerHTML = s.mission.map((m, i) => `
+        <li><span>${icons[i % icons.length]}</span><span>${esc(m)}</span></li>
+      `).join('');
+
+      document.getElementById('statTotal').textContent = state.plan.length;
+      document.getElementById('statSuggestions').textContent = state.suggestions.length;
+    }
+
+    function getStatusBadge(status) {
+      if (status === 'مكتمل') return '<span class="badge badge-status-done">✔ مكتمل</span>';
+      if (status === 'قيد التنفيذ') return '<span class="badge badge-status-progress">⏳ قيد التنفيذ</span>';
+      return '<span class="badge badge-status-planned">🗓 مخطط</span>';
+    }
+
+    function renderPlan() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const qf = document.getElementById('quarterFilter').value;
+      const tf = document.getElementById('trackFilter').value;
+
+      const filtered = state.plan.filter(item => {
+        if (qf !== 'all' && item.quarter !== qf) return false;
+        if (tf !== 'all' && item.track !== tf) return false;
+        if (q) {
+          const hay = `${item.goal} ${item.activities} ${item.indicators} ${item.owner} ${item.trackName}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const cardsEl = document.getElementById('cardsView');
+      const tableEl = document.getElementById('tableBody');
+
+      if (!filtered.length) {
+        cardsEl.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:30px; background:#fff; border-radius:14px;">لا توجد بنود مطابقة لخيارات البحث الحالية.</div>';
+        tableEl.innerHTML = '<tr><td colspan="10" style="text-align:center;">لا توجد بنود مطابقة.</td></tr>';
+        return;
+      }
+
+      cardsEl.innerHTML = filtered.map(item => `
+        <article class="plan-card">
+          <div class="card-head">
+            <span class="badge badge-quarter">بند ${item.id} • ${esc(item.quarter)}</span>
+            <span class="badge badge-${item.track}">${esc(item.trackName)}</span>
+          </div>
+          <div class="card-body">
+            <div class="card-goal">${esc(item.goal)}</div>
+            <div class="detail-row"><span class="detail-label">الأنشطة الإجرائية:</span>${esc(item.activities)}</div>
+            <div class="detail-row"><span class="detail-label">مؤشرات النجاح والأدلة:</span>${esc(item.indicators)}</div>
+            <div class="detail-row"><span class="detail-label">الموارد والإمكانات:</span>${esc(item.resources)}</div>
+            <div class="detail-row"><span class="detail-label">مسئول التنفيذ:</span>${esc(item.owner)}</div>
+            <div class="detail-row"><span class="detail-label">المتابعة والتقويم:</span>${esc(item.monitor)}</div>
+          </div>
+          <div class="card-foot">
+            ${getStatusBadge(item.status)}
+            <button class="btn btn-accent btn-sm" onclick="openSuggestModal(${item.id})">✏️ اقترح تعديلاً</button>
+          </div>
+        </article>
+      `).join('');
+
+      tableEl.innerHTML = filtered.map(item => `
+        <tr>
+          <td><strong>${item.id}</strong></td>
+          <td><strong>${esc(item.quarter)}</strong><br><small style="color:var(--muted)">${esc(item.quarterSub)}</small></td>
+          <td>${esc(item.trackName)}</td>
+          <td><strong>${esc(item.goal)}</strong></td>
+          <td>${esc(item.activities)}</td>
+          <td>${esc(item.resources)}</td>
+          <td>${esc(item.indicators)}</td>
+          <td>${esc(item.owner)}</td>
+          <td>${esc(item.monitor)}</td>
+          <td class="no-print"><button class="btn btn-accent btn-sm" onclick="openSuggestModal(${item.id})">اقترح تعديلاً</button></td>
+        </tr>
+      `).join('');
+    }
+
+    function setView(view) {
+      currentView = view;
+      document.getElementById('cardsView').classList.toggle('hidden', view !== 'cards');
+      document.getElementById('tableView').classList.toggle('hidden', view !== 'table');
+      document.getElementById('btnCardsView').className = view === 'cards' ? 'btn btn-primary btn-sm' : 'btn btn-outline btn-sm';
+      document.getElementById('btnTableView').className = view === 'table' ? 'btn btn-primary btn-sm' : 'btn btn-outline btn-sm';
+    }
+
+    // Parent Suggestions
+    function openSuggestModal(itemId) {
+      document.getElementById('suggestForm').reset();
+      document.getElementById('suggestForm').classList.remove('hidden');
+      document.getElementById('sugSuccessBox').classList.add('hidden');
+      document.getElementById('sugItemId').value = itemId || '';
+
+      const banner = document.getElementById('sugItemBanner');
+      if (itemId) {
+        const item = state.plan.find(p => p.id === itemId);
+        document.getElementById('suggestModalTitle').textContent = `✏️ اقتراح تعديل على البند رقم (${itemId})`;
+        banner.textContent = `البند المختار: ${item.quarter} — ${item.trackName}: ${item.goal}`;
+      } else {
+        document.getElementById('suggestModalTitle').textContent = '➕ إضافة مقترح جديد للخطة التنفيذية';
+        banner.textContent = 'مقترح عام للخطة التنفيذية لروضة مدرسة خالد بن الوليد القديمة';
+      }
+      document.getElementById('suggestModal').classList.add('open');
+    }
+
+    function submitSuggestion(e) {
+      e.preventDefault();
+      const itemId = document.getElementById('sugItemId').value;
+      const item = itemId ? state.plan.find(p => p.id === Number(itemId)) : null;
+
+      const sug = {
+        id: Date.now(),
+        date: new Date().toLocaleDateString('ar-EG'),
+        itemRef: item ? `بند ${item.id} (${item.quarter} - ${item.trackName})` : 'مقترح عام للخطة',
+        parentName: document.getElementById('sugParentName').value.trim(),
+        childName: document.getElementById('sugChildName').value.trim(),
+        level: document.getElementById('sugLevel').value,
+        type: document.getElementById('sugType').value,
+        details: document.getElementById('sugDetails').value.trim(),
+        status: 'جديد',
+        decision: ''
+      };
+
+      state.suggestions.unshift(sug);
+      saveState();
+      renderHeaderAndVM();
+
+      lastFormattedSuggestion =
+        `📋 *مقترح ولي أمر على الخطة التنفيذية*\n` +
+        `🏫 *الروضة:* ${state.settings.schoolName}\n` +
+        `📌 *البند:* ${sug.itemRef}\n` +
+        `👤 *ولي الأمر:* ${sug.parentName}\n` +
+        `👶 *الطفل:* ${sug.childName} (${sug.level})\n` +
+        `🏷️ *نوع المقترح:* ${sug.type}\n` +
+        `📝 *التفاصيل:*\n${sug.details}\n` +
+        `📅 *التاريخ:* ${sug.date}`;
+
+      const phone = (state.settings.whatsapp || DEFAULT_WHATSAPP).replace(/[^\d]/g, '');
+      const waUrl = `https://wa.me/${phone}?text=${encodeURIComponent(lastFormattedSuggestion)}`;
+
+      document.getElementById('waDirectLink').href = waUrl;
+      document.getElementById('suggestForm').classList.add('hidden');
+      document.getElementById('sugSuccessBox').classList.remove('hidden');
+      showToast('تم حفظ المقترح! اضغط زر واتساب لإرساله لإدارة الروضة.');
+    }
+
+    function copyLastSuggestion() {
+      navigator.clipboard.writeText(lastFormattedSuggestion)
+        .then(() => showToast('تم نسخ نص المقترح بنجاح!'))
+        .catch(() => showToast('تعذر النسخ التلقائي.'));
+    }
+
+    function sharePage() {
+      const url = window.location.href;
+      const text = `الخطة التنفيذية لـ ${state.settings.schoolName} — نرحب بمقترحات أولياء الأمور:\n${url}`;
+      if (navigator.share) {
+        navigator.share({ title: state.settings.schoolName, text, url }).catch(() => {});
+      } else {
+        navigator.clipboard.writeText(url)
+          .then(() => showToast('تم نسخ رابط الصفحة للمشاركة!'))
+          .catch(() => prompt('انسخ الرابط التالي:', url));
+      }
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    // Admin Functions
+    function openAdminLogin() {
+      document.getElementById('adminPinInput').value = '';
+      document.getElementById('adminLoginModal').classList.add('open');
+      setTimeout(() => document.getElementById('adminPinInput').focus(), 100);
+    }
+
+    function verifyAdmin() {
+      const pin = document.getElementById('adminPinInput').value.trim();
+      if (pin === state.settings.pin) {
+        closeModal('adminLoginModal');
+        populateAdminPanel();
+        document.getElementById('adminPanelModal').classList.add('open');
+      } else {
+        showToast('رمز الدخول غير صحيح!');
+      }
+    }
+
+    function switchAdminTab(tabId, btn) {
+      ['tabSuggestions', 'tabPlanItems', 'tabSettings'].forEach(id => {
+        document.getElementById(id).classList.toggle('hidden', id !== tabId);
+      });
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function populateAdminPanel() {
+      document.getElementById('adminSugCount').textContent = `إجمالي المقترحات المسجلة على هذا الجهاز: ${state.suggestions.length}`;
+      const listEl = document.getElementById('adminSuggestionsList');
+      if (!state.suggestions.length) {
+        listEl.innerHTML = '<p style="color:var(--muted); text-align:center; padding:20px;">لا توجد مقترحات مسجلة حالياً.</p>';
+      } else {
+        listEl.innerHTML = state.suggestions.map(s => `
+          <div style="border:1px solid var(--border); border-radius:10px; padding:12px; margin-bottom:10px; background:#f8fafc;">
+            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+              <strong>${esc(s.parentName)} — ولي أمر: ${esc(s.childName)} (${esc(s.level)})</strong>
+              <span style="font-size:0.8rem; color:var(--muted);">${esc(s.date)}</span>
+            </div>
+            <div style="font-size:0.84rem; color:var(--primary); font-weight:700; margin-bottom:4px;">${esc(s.itemRef)} • ${esc(s.type)}</div>
+            <p style="font-size:0.9rem; margin-bottom:8px;">${esc(s.details)}</p>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+              <select class="select" style="padding:5px 8px; font-size:0.82rem;" onchange="updateSugStatus(${s.id}, this.value)">
+                <option value="جديد" ${s.status==='جديد'?'selected':''}>جديد</option>
+                <option value="قيد الدراسة" ${s.status==='قيد الدراسة'?'selected':''}>قيد الدراسة</option>
+                <option value="مقبول ومُدرج" ${s.status==='مقبول ومُدرج'?'selected':''}>مقبول ومُدرج</option>
+                <option value="تم الرد" ${s.status==='تم الرد'?'selected':''}>تم الرد</option>
+              </select>
+              <input type="text" class="input" style="flex:1; padding:5px 8px; font-size:0.82rem;" placeholder="قرار فريق الجودة..." value="${esc(s.decision)}" onchange="updateSugDecision(${s.id}, this.value)" />
+              <button class="btn btn-danger btn-sm" onclick="deleteSug(${s.id})">حذف</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('adminPlanList').innerHTML = state.plan.map(p => `
+        <div style="border:1px solid var(--border); border-radius:10px; padding:10px 12px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div style="flex:1; min-width:240px;">
+            <strong>بند ${p.id} (${esc(p.quarter)}):</strong> ${esc(p.goal)}
+          </div>
+          <select class="select" style="padding:5px 8px; font-size:0.82rem;" onchange="updateItemStatus(${p.id}, this.value)">
+            <option value="مخطط" ${p.status==='مخطط'?'selected':''}>مخطط</option>
+            <option value="قيد التنفيذ" ${p.status==='قيد التنفيذ'?'selected':''}>قيد التنفيذ</option>
+            <option value="مكتمل" ${p.status==='مكتمل'?'selected':''}>مكتمل</option>
+          </select>
+        </div>
+      `).join('');
+
+      const st = state.settings;
+      document.getElementById('setHierarchy').value = st.hierarchy;
+      document.getElementById('setSchoolName').value = st.schoolName;
+      document.getElementById('setWhatsapp').value = st.whatsapp || DEFAULT_WHATSAPP;
+      document.getElementById('setSlogan1').value = st.slogan1;
+      document.getElementById('setSlogan2').value = st.slogan2;
+      document.getElementById('setVision').value = st.vision;
+      document.getElementById('setMission').value = st.mission.join('\n');
+      document.getElementById('setPin').value = st.pin;
+    }
+
+    function updateSugStatus(id, val) {
+      const s = state.suggestions.find(x => x.id === id);
+      if (s) { s.status = val; saveState(); showToast('تم تحديث حالة المقترح'); }
+    }
+
+    function updateSugDecision(id, val) {
+      const s = state.suggestions.find(x => x.id === id);
+      if (s) { s.decision = val; saveState(); showToast('تم حفظ قرار فريق الجودة'); }
+    }
+
+    function deleteSug(id) {
+      state.suggestions = state.suggestions.filter(x => x.id !== id);
+      saveState();
+      populateAdminPanel();
+      renderHeaderAndVM();
+      showToast('تم حذف المقترح');
+    }
+
+    function updateItemStatus(id, val) {
+      const p = state.plan.find(x => x.id === id);
+      if (p) { p.status = val; saveState(); renderPlan(); showToast('تم تحديث حالة البند'); }
+    }
+
+    function saveSettings() {
+      const st = state.settings;
+      st.hierarchy = document.getElementById('setHierarchy').value.trim();
+      st.schoolName = document.getElementById('setSchoolName').value.trim();
+      st.whatsapp = document.getElementById('setWhatsapp').value.trim() || DEFAULT_WHATSAPP;
+      st.slogan1 = document.getElementById('setSlogan1').value.trim();
+      st.slogan2 = document.getElementById('setSlogan2').value.trim();
+      st.vision = document.getElementById('setVision').value.trim();
+      st.mission = document.getElementById('setMission').value.split('\n').map(x => x.trim()).filter(Boolean);
+      st.pin = document.getElementById('setPin').value.trim() || '1234';
+      saveState();
+      renderHeaderAndVM();
+      showToast('تم حفظ إعدادات الروضة بنجاح!');
+    }
+
+    function exportCSV() {
+      if (!state.suggestions.length) { showToast('لا توجد مقترحات للتصدير'); return; }
+      const headers = ['التاريخ', 'البند', 'ولي الأمر', 'الطفل', 'المستوى', 'النوع', 'التفاصيل', 'الحالة', 'قرار الجودة'];
+      const rows = state.suggestions.map(s => [
+        s.date, s.itemRef, s.parentName, s.childName, s.level, s.type, s.details, s.status, s.decision
+      ].map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(','));
+      const csv = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'مقترحات_أولياء_الأمور_خالد_بن_الوليد.csv';
+      a.click();
+    }
+
+    // Init
+    renderHeaderAndVM();
+    renderPlan();
+  </script>
+</body>
+</html>
